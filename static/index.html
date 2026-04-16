@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hospital Management System</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="titlebar"><span>&#9764;</span> Hospital Management System</div>
+<div class="navbar" id="navbar">
+<button class="active" onclick="showsec('dashboard')">Dashboard</button>
+<button onclick="showsec('patients')">Patients</button>
+<button onclick="showsec('doctors')">Doctors</button>
+<button onclick="showsec('appointments')">Appointments</button>
+<button onclick="showsec('treatments')">Treatments</button>
+<button onclick="showsec('analytics')">Analytics</button>
+</div>
+
+<div class="section active" id="sec-dashboard">
+<div class="panel"><div class="ptitle">Dashboard</div>
+<div class="cards" id="dashcards"></div></div>
+<div class="row">
+<div class="col"><div class="panel"><div class="ptitle">Top Consulted Doctors</div><div class="sunken" id="dashtop"></div></div></div>
+<div class="col"><div class="panel"><div class="ptitle">Most Common Diseases</div><div class="sunken" id="dashdis"></div></div></div>
+</div>
+<div class="panel"><div class="ptitle">Monthly Revenue</div><div class="sunken" id="dashrev"></div></div>
+</div>
+
+<div class="section" id="sec-patients">
+<div class="panel"><div class="ptitle">Add New Patient</div>
+<div class="frow">
+<label>Name:</label><input id="pname">
+<label>Age:</label><input id="page" type="number" style="width:60px">
+<label>Gender:</label><select id="pgender"><option>Male</option><option>Female</option><option>Other</option></select>
+<button class="btn" onclick="addpat()">Add</button>
+</div></div>
+<div class="panel"><div class="ptitle">Patient Records</div><div class="sunken" id="tblpat"></div></div>
+</div>
+
+<div class="section" id="sec-doctors">
+<div class="panel"><div class="ptitle">Add New Doctor</div>
+<div class="frow">
+<label>Name:</label><input id="dname">
+<label>Specialization:</label><input id="dspec">
+<button class="btn" onclick="adddoc()">Add</button>
+</div></div>
+<div class="panel"><div class="ptitle">Doctor Records</div><div class="sunken" id="tbldoc"></div></div>
+</div>
+
+<div class="section" id="sec-appointments">
+<div class="panel"><div class="ptitle">Book Appointment</div>
+<div class="frow">
+<label>Patient:</label><select id="apat"></select>
+<label>Doctor:</label><select id="adoc"></select>
+<label>Date:</label><input id="adate" type="date">
+<button class="btn" onclick="addappt()">Book</button>
+</div></div>
+<div class="panel"><div class="ptitle">Appointment Records</div><div class="sunken" id="tblappt"></div></div>
+</div>
+
+<div class="section" id="sec-treatments">
+<div class="panel"><div class="ptitle">Add Treatment</div>
+<div class="frow">
+<label>Patient:</label><select id="tpat"></select>
+<label>Diagnosis:</label><input id="tdiag">
+<label>Cost:</label><input id="tcost" type="number" style="width:80px">
+<label>Date:</label><input id="tdate" type="date">
+<button class="btn" onclick="addtreat()">Add</button>
+</div></div>
+<div class="panel"><div class="ptitle">Treatment Records</div><div class="sunken" id="tbltreat"></div></div>
+</div>
+
+<div class="section" id="sec-analytics">
+<div class="panel"><div class="ptitle">Most Consulted Doctors</div><div class="sunken" id="antopdocs"></div></div>
+<div class="panel"><div class="ptitle">Revenue Per Month</div><div class="sunken" id="anrev"></div></div>
+<div class="panel"><div class="ptitle">Most Common Diseases</div><div class="sunken" id="andis"></div></div>
+<div class="panel"><div class="ptitle">Patient Visit Frequency</div><div class="sunken" id="anvis"></div></div>
+<div class="panel"><div class="ptitle">Doctor Performance</div><div class="sunken" id="anperf"></div></div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="/static/script.js"></script>
+</body>
+</html>

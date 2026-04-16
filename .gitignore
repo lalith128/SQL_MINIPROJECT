@@ -1,0 +1,3 @@
+.venv/
+sampledata.sql
+__pycache__/
